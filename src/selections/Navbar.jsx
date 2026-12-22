@@ -19,11 +19,19 @@ function LanguageToggle() {
       className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-neutral-300 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white cursor-pointer"
     >
       <Globe className="size-3.5 text-aqua" />
-      <span className={lang === "id" ? "font-semibold text-white" : "text-neutral-500"}>
+      <span
+        className={
+          lang === "id" ? "font-semibold text-white" : "text-neutral-500"
+        }
+      >
         ID
       </span>
       <span className="text-neutral-600">/</span>
-      <span className={lang === "en" ? "font-semibold text-white" : "text-neutral-500"}>
+      <span
+        className={
+          lang === "en" ? "font-semibold text-white" : "text-neutral-500"
+        }
+      >
         EN
       </span>
     </button>

@@ -17,9 +17,7 @@ const PortofolioDetailPage = () => {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = project
-      ? `${project.title} | FRD_DEV`
-      : t.notFoundTitle;
+    document.title = project ? `${project.title} | FRD_DEV` : t.notFoundTitle;
     return () => {
       document.title = previousTitle;
     };
@@ -27,7 +25,8 @@ const PortofolioDetailPage = () => {
 
   if (!project) return <Navigate to="/portofolio" replace />;
 
-  const { title, description, subDescription, image, tags, href, repoUrl } = project;
+  const { title, description, subDescription, image, tags, href, repoUrl } =
+    project;
   const isGitHub = href.includes("github.com");
 
   return (

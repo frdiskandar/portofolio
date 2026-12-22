@@ -7,11 +7,12 @@
 This is my personal portfolio website, built to showcase my skills, projects, and professional experience. The website is developed using modern web technologies to create a dynamic and interactive user experience.
 
 **Built With:**
-* [React](https.reactjs.org/)
-* [Vite](https://vitejs.dev/)
-* [Tailwind CSS](https://tailwindcss.com/)
-* [Three.js](https://threejs.org/) for 3D graphics
-* [Framer Motion](https://www.framer.com/motion/) for animations
+
+- [React](https.reactjs.org/)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Three.js](https://threejs.org/) for 3D graphics
+- [Framer Motion](https://www.framer.com/motion/) for animations
 
 ## Getting Started
 
@@ -20,8 +21,9 @@ To get a local copy up and running, follow these simple steps.
 ### Prerequisites
 
 You need to have Node.js and npm installed on your machine.
-* [Node.js](https://nodejs.org/)
-* [npm](https://www.npmjs.com/get-npm)
+
+- [Node.js](https://nodejs.org/)
+- [npm](https://www.npmjs.com/get-npm)
 
 ### Installation
 

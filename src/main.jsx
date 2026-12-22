@@ -1,14 +1,14 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import './index.css'
-import Layout from './components/Layout.jsx'
-import { LanguageProvider } from './context/LanguageContext.jsx'
-import Home from './pages/Home.jsx'
-import PortofolioPage from './pages/PortofolioPage.jsx'
-import PortofolioDetailPage from './pages/PortofolioDetailPage.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import "./index.css";
+import Layout from "./components/Layout.jsx";
+import { LanguageProvider } from "./context/LanguageContext.jsx";
+import Home from "./pages/Home.jsx";
+import PortofolioPage from "./pages/PortofolioPage.jsx";
+import PortofolioDetailPage from "./pages/PortofolioDetailPage.jsx";
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <LanguageProvider>
       <BrowserRouter>
@@ -23,4 +23,4 @@ createRoot(document.getElementById('root')).render(
       </BrowserRouter>
     </LanguageProvider>
   </StrictMode>,
-)
+);

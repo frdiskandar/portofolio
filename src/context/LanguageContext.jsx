@@ -6,7 +6,11 @@ const SUPPORTED_LANGS = new Set(["id", "en"]);
 
 function getBrowserDefaultLang() {
   if (typeof navigator === "undefined") return "id";
-  const browserLang = (navigator.languages?.[0] || navigator.language || "").toLowerCase();
+  const browserLang = (
+    navigator.languages?.[0] ||
+    navigator.language ||
+    ""
+  ).toLowerCase();
   return browserLang.startsWith("en") ? "en" : "id";
 }
 

@@ -44,7 +44,7 @@ export function OrbitingCircles({
               `absolute flex size-[var(--icon-size)] transform-gpu animate-orbit items-center justify-center rounded-full ${
                 reverse ? "[animation-direction:reverse]" : ""
               }`,
-              className
+              className,
             )}
             {...props}
           >

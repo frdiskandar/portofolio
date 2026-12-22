@@ -2,13 +2,17 @@
 
 import { PixelatedCanvas } from "./pixeldedCanvasStruct";
 
-export function PixelateCanvas({image, className, width, height}) {
+export function PixelateCanvas({ image, className, width, height }) {
   return (
     <div className="mx-auto mt-8 flex w-full items-center justify-center">
       <PixelatedCanvas
-        src={image ? image : "https://images.unsplash.com/photo-1630487656049-6db93a53a7e9?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"}
+        src={
+          image
+            ? image
+            : "https://images.unsplash.com/photo-1630487656049-6db93a53a7e9?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        }
         width={width ? width : 600}
-        height={height? height: 400}
+        height={height ? height : 400}
         cellSize={3}
         dotScale={0.5}
         shape="square"
@@ -24,7 +28,8 @@ export function PixelateCanvas({image, className, width, height}) {
         responsive
         objectFit="cover"
         sampleAverage
-        className={"rounded-xl shadow-lg obje" + className} />
+        className={"rounded-xl shadow-lg obje" + className}
+      />
     </div>
   );
 }

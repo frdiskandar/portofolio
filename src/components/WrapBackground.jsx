@@ -4,26 +4,18 @@ import { motion as M } from "motion/react";
 import React, { HTMLAttributes, useCallback, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-
-const Beam = ({
-  width,
-  x,
-  delay,
-  duration,
-}) => {
+const Beam = ({ width, x, delay, duration }) => {
   const hue = Math.floor(Math.random() * 360);
   const ar = Math.floor(Math.random() * 10) + 1;
 
   return (
     <M.div
-      style={
-        {
-          "--x": `${x}`,
-          "--width": `${width}`,
-          "--aspect-ratio": `${ar}`,
-          "--background": `linear-gradient(hsl(${hue} 80% 60%), transparent)`,
-        } 
-      }
+      style={{
+        "--x": `${x}`,
+        "--width": `${width}`,
+        "--aspect-ratio": `${ar}`,
+        "--background": `linear-gradient(hsl(${hue} 80% 60%), transparent)`,
+      }}
       className={`absolute left-[var(--x)] top-0 [aspect-ratio:1/var(--aspect-ratio)] [background:var(--background)] [width:var(--width)]`}
       initial={{ y: "100cqmax", x: "-50%" }}
       animate={{ y: "-100%", x: "-50%" }}
@@ -69,15 +61,16 @@ export const WarpBackground = ({
   const leftBeams = useMemo(() => generateBeams(), [generateBeams]);
 
   return (
-    <div className={twMerge("relative rounded border p-20", className)} {...props}>
+    <div
+      className={twMerge("relative rounded border p-20", className)}
+      {...props}
+    >
       <div
-        style={
-          {
-            "--perspective": `${perspective}px`,
-            "--grid-color": gridColor,
-            "--beam-size": `${beamSize}%`,
-          }
-        }
+        style={{
+          "--perspective": `${perspective}px`,
+          "--grid-color": gridColor,
+          "--beam-size": `${beamSize}%`,
+        }}
         className={
           "pointer-events-none absolute left-0 top-0 size-full overflow-hidden [clipPath:inset(0)] [container-type:size] [perspective:var(--perspective)] [transform-style:preserve-3d]"
         }

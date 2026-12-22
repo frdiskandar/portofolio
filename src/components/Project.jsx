@@ -2,13 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../context/language";
 import { translations } from "../constants/translations";
 
-const Project = ({
-  id,
-  title,
-  tags,
-  image,
-  setPreview,
-}) => {
+const Project = ({ id, title, tags, image, setPreview }) => {
   const { lang } = useLanguage();
   const t = translations[lang].projects;
 

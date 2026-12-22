@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start Vite dev server (localhost:5173) |
-| `npm run build` | Production build to `dist/` |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | ESLint all JS/JSX files (flat config) |
+| Command                | Description                                  |
+| ---------------------- | -------------------------------------------- |
+| `npm run dev`          | Start Vite dev server (localhost:5173)       |
+| `npm run build`        | Production build to `dist/`                  |
+| `npm run preview`      | Preview the production build                 |
+| `npm run lint`         | ESLint all JS/JSX files (flat config)        |
 | `docker compose up -d` | Build & serve via Docker Compose (port 8080) |
 
 No testing framework or TypeScript configured — the project is pure JSX.
@@ -20,12 +20,12 @@ A single-page React 19 portfolio app with **client-side routing via `react-route
 
 ### Routes (`src/main.jsx`)
 
-| Route | Page | Description |
-|-------|------|-------------|
-| `/` | `src/pages/Home.jsx` | Landing page — all sections render sequentially |
-| `/portofolio` | `src/pages/PortofolioPage.jsx` | Project grid, cards 2-col mobile / 3-col desktop |
+| Route             | Page                                 | Description                                               |
+| ----------------- | ------------------------------------ | --------------------------------------------------------- |
+| `/`               | `src/pages/Home.jsx`                 | Landing page — all sections render sequentially           |
+| `/portofolio`     | `src/pages/PortofolioPage.jsx`       | Project grid, cards 2-col mobile / 3-col desktop          |
 | `/portofolio/:id` | `src/pages/PortofolioDetailPage.jsx` | Project detail: image, description, tech stack, live link |
-| `*` | redirect → `/` | |
+| `*`               | redirect → `/`                       |                                                           |
 
 `src/components/Layout.jsx` wraps all routes (Navbar + `<Outlet/>` + Footer + scroll-to-top on navigation).
 
