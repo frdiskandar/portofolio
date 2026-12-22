@@ -1,5 +1,40 @@
 export const myProjects = [
   {
+    id: 11,
+    title: "SHUJU: Fajar Hanakage — ASCII Pixel-Art Samurai Game",
+    description:
+      "Game aksi samurai ASCII pixel art berbasis browser dengan Canvas 2D dan TypeScript: bertahan dari 4 gelombang Klan Arashigawa hingga mengalahkan Kapten Arashigawa.",
+    subDescription: [
+      "Membangun game aksi proyeksi 3/4 oblique sepenuhnya di browser menggunakan TypeScript, Vite, dan HTML5 Canvas 2D tanpa library runtime atau aset eksternal.",
+      "Merancang sistem tempur responsif: kombo 3 tebasan dengan input buffer, dash 2 charge dengan Perfect Dodge (slow-motion & tebasan kritis), parry berjendela 0,18 detik yang memantulkan panah, serta serangan merah tak terparri.",
+      "Mengimplementasikan 3 jurus Resolve (Tebasan Bulan, Topan Bambu, Fajar Terakhir) dan 5 tipe musuh termasuk bos Kapten Arashigawa pada gelombang ke-4.",
+      "Mengoptimalkan performa 60 Hz fixed-timestep dengan framebuffer virtual 640×360 (nearest-neighbour), atlas font bitmap 5×7 berwarna, layer peta desa statis offscreen, dan object pooling untuk partikel maupun proyektil.",
+      "Membangun navigasi AI memakai flow field BFS 8-arah dan line-of-sight DDA eksak pada peta 120×64 sel, dilengkapi sintesis SFX WebAudio serta kontrol sentuh otomatis di perangkat mobile.",
+      "Menyertakan 14 unit test Node untuk memverifikasi cakupan font, sprite ASCII, geometri proyeksi, line-of-sight DDA, keterjangkauan flow field, dan state machine Shuju.",
+    ],
+    href: "https://game-pixel-art.vercel.app/",
+    repoUrl: "https://github.com/frdiskandar/shuju-fajar-hanakage",
+    logo: "/assets/logos/typescript.svg",
+    image: "/assets/projects/hanakage.avif",
+    tags: [
+      {
+        id: 1,
+        name: "TypeScript",
+        path: "/assets/logos/typescript.svg",
+      },
+      {
+        id: 2,
+        name: "Canvas 2D",
+        path: "/assets/logos/html5.svg",
+      },
+      {
+        id: 3,
+        name: "Vite",
+        path: "/assets/logos/vitejs.svg",
+      },
+    ],
+  },
+  {
     id: 10,
     title: "nusa — Agentic AI Terminal Coding Agent",
     description:

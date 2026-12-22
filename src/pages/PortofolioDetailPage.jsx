@@ -23,7 +23,7 @@ const PortofolioDetailPage = () => {
 
   if (!project) return <Navigate to="/portofolio" replace />;
 
-  const { title, description, subDescription, image, tags, href } = project;
+  const { title, description, subDescription, image, tags, href, repoUrl } = project;
   const isGitHub = href.includes("github.com");
 
   return (
@@ -100,15 +100,30 @@ const PortofolioDetailPage = () => {
             ))}
           </div>
 
-          <Button
-            asChild
-            className="mt-8 h-10 w-full bg-aqua px-5 text-primary hover:bg-aqua/90"
-          >
-            <a href={href} target="_blank" rel="noreferrer">
-              {isGitHub ? "View Source Code" : "Visit Project"}
-              <ArrowUpRight className="size-4" />
-            </a>
-          </Button>
+          <div className="mt-8 flex flex-col gap-3">
+            <Button
+              asChild
+              className="h-10 w-full bg-aqua px-5 text-primary hover:bg-aqua/90"
+            >
+              <a href={href} target="_blank" rel="noreferrer">
+                {isGitHub ? "View Source Code" : "Visit Project"}
+                <ArrowUpRight className="size-4" />
+              </a>
+            </Button>
+
+            {repoUrl && (
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 w-full border-white/10 bg-white/5 px-5 text-neutral-200 hover:bg-white/10 hover:text-white"
+              >
+                <a href={repoUrl} target="_blank" rel="noreferrer">
+                  View Source Code
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </section>

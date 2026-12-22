@@ -13,6 +13,7 @@ const PREVIEW_WIDTH = 320; // w-80
 const PREVIEW_HEIGHT = 224; // h-56
 const CURSOR_GAP = 16;
 const VIEWPORT_PADDING = 8;
+const FEATURED_PROJECTS_LIMIT = 6;
 
 // Posisi preview relatif viewport (clientX/clientY), dibalik ke kiri/atas
 // saat ruang di kanan/bawah habis supaya selalu di samping kursor.
@@ -56,6 +57,8 @@ const Projects = () => {
         }
         setPreview(image);
     };
+    const featuredProjects = myProjects.slice(0, FEATURED_PROJECTS_LIMIT);
+
     return (
         <section
             id="portofolio"
@@ -64,7 +67,7 @@ const Projects = () => {
         >
             <h2 className="text-heading">My Selected Projects</h2>
             <div className="bg-linear-to-r from-transparent via-neutral-700 to-transparent mt-12 h-px w-full" />
-            {myProjects.map((project) => (
+            {featuredProjects.map((project) => (
                 <Project key={project.id} {...project} setPreview={handlePreviewChange} />
             ))}
             <div className="flex justify-center mt-10">
