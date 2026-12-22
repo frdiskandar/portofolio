@@ -24,7 +24,7 @@ const ParallaxBackground = () => {
         <M.div
           className="absolute inset-0 -z-40"
           style={{
-            backgroundImage: "url(/assets/mountain-3.webp)",
+            backgroundImage: "url(/assets/mountain-3.avif)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
             y: mountain3Y,
@@ -34,7 +34,7 @@ const ParallaxBackground = () => {
         <M.div
           className="absolute inset-0 -z-30"
           style={{
-            backgroundImage: "url(/assets/planets.webp)",
+            backgroundImage: "url(/assets/planets.avif)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
             x: planetsX,
@@ -44,7 +44,7 @@ const ParallaxBackground = () => {
         <M.div
           className="absolute inset-0 -z-20"
           style={{
-            backgroundImage: "url(/assets/mountain-2.webp)",
+            backgroundImage: "url(/assets/mountain-2.avif)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
             y: mountain2Y,
@@ -54,7 +54,7 @@ const ParallaxBackground = () => {
         <M.div
           className="absolute inset-0 -z-10"
           style={{
-            backgroundImage: "url(/assets/mountain-1.webp)",
+            backgroundImage: "url(/assets/mountain-1.avif)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
             y: mountain1Y,
