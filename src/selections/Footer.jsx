@@ -1,5 +1,7 @@
 'use client'
 import { mySocials } from "../constants/data";
+import { useLanguage } from "../context/language";
+import { translations } from "../constants/translations";
 
 /** Minimal five-petal flower sprouting from the top of the wordmark's "I". */
 const FlowerOrnament = () => (
@@ -27,6 +29,8 @@ const FlowerOrnament = () => (
 
 const Footer = () => {
     const date = new Date();
+    const { lang } = useLanguage();
+    const t = translations[lang].footer;
 
     return (
         <footer id="footer" className="c-space cv-auto pt-4">
@@ -34,9 +38,9 @@ const Footer = () => {
 
             <div className="flex flex-wrap items-center justify-between gap-5 pb-6 text-sm text-neutral-400">
                 <div className="flex gap-2">
-                    <p>Terms & Conditions</p>
+                    <p>{t.terms}</p>
                     <p>|</p>
-                    <p>Privacy Policy</p>
+                    <p>{t.privacy}</p>
                 </div>
                 <div className="flex gap-3">
                     {mySocials.map((social, index) => (
@@ -45,7 +49,7 @@ const Footer = () => {
                         </a>
                     ))}
                 </div>
-                <p>© {date.getFullYear()} Frd. All rights reserved.</p>
+                <p>{t.rights(date.getFullYear())}</p>
             </div>
 
             <div

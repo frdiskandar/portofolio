@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useLanguage } from "../context/language";
+import { translations } from "../constants/translations";
 
 const Project = ({
   id,
@@ -7,6 +9,9 @@ const Project = ({
   image,
   setPreview,
 }) => {
+  const { lang } = useLanguage();
+  const t = translations[lang].projects;
+
   return (
     <>
       <div
@@ -26,8 +31,8 @@ const Project = ({
           to={`/portofolio/${id}`}
           className="flex items-center gap-1 cursor-pointer hover-animation"
         >
-          Read More
-          <img src="assets/arrow-right.svg" alt="" className="w-5" />
+          {t.readMore}
+          <img src="/assets/arrow-right.svg" alt="" className="w-5" />
         </Link>
       </div>
       <div className="bg-linear-to-r from-transparent via-neutral-700 to-transparent h-px w-full" />

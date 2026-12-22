@@ -2,24 +2,28 @@ import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion as M } from "motion/react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { myProjects } from "../constants/data";
+import { getProjects } from "../constants/data";
+import { translations } from "../constants/translations";
+import { useLanguage } from "../context/language";
 import { Badge } from "../components/ui/badge";
 import { isVideoSource } from "../lib/utils";
 import { Button } from "../components/ui/button";
 
 const PortofolioDetailPage = () => {
   const { id } = useParams();
-  const project = myProjects.find((item) => item.id === Number(id));
+  const { lang } = useLanguage();
+  const t = translations[lang].projects;
+  const project = getProjects(lang).find((item) => item.id === Number(id));
 
   useEffect(() => {
     const previousTitle = document.title;
     document.title = project
       ? `${project.title} | FRD_DEV`
-      : "Project Not Found | FRD_DEV";
+      : t.notFoundTitle;
     return () => {
       document.title = previousTitle;
     };
-  }, [project]);
+  }, [project, t.notFoundTitle]);
 
   if (!project) return <Navigate to="/portofolio" replace />;
 
@@ -33,7 +37,7 @@ const PortofolioDetailPage = () => {
         className="inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors duration-200 hover:text-white hover-animation"
       >
         <ArrowLeft className="size-4" />
-        Back to Portofolio
+        {t.backToPortfolio}
       </Link>
 
       <M.div
@@ -72,7 +76,7 @@ const PortofolioDetailPage = () => {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <h2 className="text-xl font-semibold">Overview</h2>
+          <h2 className="text-xl font-semibold">{t.overviewHeading}</h2>
           <ul className="mt-5 space-y-4">
             {subDescription.map((item, index) => (
               <li key={index} className="flex gap-3">
@@ -86,7 +90,7 @@ const PortofolioDetailPage = () => {
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold">Tech Stack</h2>
+          <h2 className="text-xl font-semibold">{t.techStackHeading}</h2>
           <div className="mt-5 flex flex-wrap gap-2">
             {tags.map((tag) => (
               <Badge
@@ -106,7 +110,7 @@ const PortofolioDetailPage = () => {
               className="h-10 w-full bg-aqua px-5 text-primary hover:bg-aqua/90"
             >
               <a href={href} target="_blank" rel="noreferrer">
-                {isGitHub ? "View Source Code" : "Visit Project"}
+                {isGitHub ? t.viewSourceCode : t.visitProject}
                 <ArrowUpRight className="size-4" />
               </a>
             </Button>
@@ -118,7 +122,7 @@ const PortofolioDetailPage = () => {
                 className="h-10 w-full border-white/10 bg-white/5 px-5 text-neutral-200 hover:bg-white/10 hover:text-white"
               >
                 <a href={repoUrl} target="_blank" rel="noreferrer">
-                  View Source Code
+                  {t.viewSourceCode}
                   <ArrowUpRight className="size-4" />
                 </a>
               </Button>

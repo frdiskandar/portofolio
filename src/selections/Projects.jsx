@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { myProjects } from "../constants/data";
+import { getProjects } from "../constants/data";
+import { translations } from "../constants/translations";
+import { useLanguage } from "../context/language";
 import { motion as M, useMotionValue, useSpring } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Project from "../components/Project";
@@ -57,7 +59,9 @@ const Projects = () => {
         }
         setPreview(image);
     };
-    const featuredProjects = myProjects.slice(0, FEATURED_PROJECTS_LIMIT);
+    const { lang } = useLanguage();
+    const t = translations[lang].projects;
+    const featuredProjects = getProjects(lang).slice(0, FEATURED_PROJECTS_LIMIT);
 
     return (
         <section
@@ -65,7 +69,7 @@ const Projects = () => {
             onMouseMove={handleMouseMove}
             className="relative c-space section-spacing cv-auto"
         >
-            <h2 className="text-heading">My Selected Projects</h2>
+            <h2 className="text-heading">{t.heading}</h2>
             <div className="bg-linear-to-r from-transparent via-neutral-700 to-transparent mt-12 h-px w-full" />
             {featuredProjects.map((project) => (
                 <Project key={project.id} {...project} setPreview={handlePreviewChange} />
@@ -77,7 +81,7 @@ const Projects = () => {
                     className="h-10 gap-2 rounded-full border-white/10 bg-[#272949] px-6 text-neutral-200 hover:text-white"
                 >
                     <Link to="/portofolio">
-                        Show More
+                        {t.showMore}
                         <ArrowRight className="size-4" />
                     </Link>
                 </Button>

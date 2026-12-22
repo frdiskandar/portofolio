@@ -1,41 +1,23 @@
-import React, { useState } from 'react'
 import { motion as M } from 'motion/react'
+import { Mail } from 'lucide-react'
+import { useLanguage } from '../context/language'
+import { translations } from '../constants/translations'
+
 const CopyEmailButton = () => {
-    const [copied, setCopied] = useState(false)
     const email = 'fariditb159@gmail.com'
-
-    const copyToClipBoard = () => {
-        navigator.clipboard.writeText(email)
-        setCopied(true)
-
-        setTimeout(() => {
-            setCopied(false)
-        }, 3000)
-    }
+    const { lang } = useLanguage()
+    const t = translations[lang].about
 
     return (
-        <M.button
-        whileHover={{y: -5}}
-        whileTap={{scale:1.05}}
-        onClick={copyToClipBoard} className='relative px-1 py-4 text-sm text-center rounded-full font-extralight bg-primary w-[12rem] cursor-pointer overflow-hidden'>
-            {copied ? (<M.p
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 1.0, ease: "easeInOut" }}
-                className="flex items-center justify-center gap-2">
-                <img src="assets/copy-done.svg" alt="copy" className='w-5' />
-                Copied
-            </M.p>) : (<M.p
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 1.0, ease: "easeInOut" }}
-                className="flex items-center justify-center gap-2">
-                <img src="assets/copy.svg" alt="copy" className='w-5' />
-                Copy Email Address
-            </M.p>)}
-        </M.button>
+        <M.a
+            href={`mailto:${email}`}
+            whileHover={{ y: -5 }}
+            whileTap={{ scale: 1.05 }}
+            className='relative inline-flex items-center justify-center gap-2 px-1 py-4 text-sm text-center rounded-full font-extralight bg-primary w-[12rem] cursor-pointer overflow-hidden'
+        >
+            <Mail className='size-4 shrink-0' />
+            <span>{t.sendEmail}</span>
+        </M.a>
     )
 }
 

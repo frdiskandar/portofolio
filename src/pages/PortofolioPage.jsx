@@ -1,26 +1,29 @@
 import { useEffect } from "react";
-import { myProjects } from "../constants/data";
+import { getProjects } from "../constants/data";
+import { translations } from "../constants/translations";
+import { useLanguage } from "../context/language";
 import ProjectCard from "../components/ProjectCard";
 
 const PortofolioPage = () => {
+  const { lang } = useLanguage();
+  const t = translations[lang].projects;
+  const projects = getProjects(lang);
+
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Portofolio | FRD_DEV";
+    document.title = t.pageTitle;
     return () => {
       document.title = previousTitle;
     };
-  }, []);
+  }, [t.pageTitle]);
 
   return (
     <section className="c-space section-spacing cv-auto pb-24">
-      <h1 className="text-heading">My Portofolio</h1>
-      <p className="subtext mt-3 max-w-2xl">
-        A selection of projects I&apos;ve built — click a card to see the
-        details, tech stack, and live demo.
-      </p>
+      <h1 className="text-heading">{t.pageHeading}</h1>
+      <p className="subtext mt-3 max-w-2xl">{t.pageSubtext}</p>
       <div className="bg-linear-to-r from-transparent via-neutral-700 to-transparent mt-8 h-px w-full" />
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-        {myProjects.map((project, index) => (
+        {projects.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />
         ))}
       </div>

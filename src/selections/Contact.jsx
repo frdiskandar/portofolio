@@ -1,9 +1,13 @@
 import { useState } from "react";
 import Alert from "../components/Alert";
 import { Particles } from "../components/Particles";
-import emailjs from '@emailjs/browser'
+import emailjs from '@emailjs/browser';
+import { useLanguage } from "../context/language";
+import { translations } from "../constants/translations";
 
 const Contact = () => {
+    const { lang } = useLanguage();
+    const t = translations[lang].contact;
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -29,8 +33,7 @@ const Contact = () => {
         setIsLoading(true);
 
         try {
-            console.log("From submitted:", formData);
-              await emailjs.send(
+            await emailjs.send(
                 "service_h3m9ah2",
                 "template_42qnvlq",
                 {
@@ -41,17 +44,14 @@ const Contact = () => {
                   message: formData.message,
                 },
                 "Hi5PONXYjwymNEpam"
-              );
-            setTimeout(() => {
-                console.log("hello");
-            }, 3000)
+            );
             setIsLoading(false);
             setFormData({ name: "", email: "", message: "" });
-            showAlertMessage("success", "You message has been sent!");
+            showAlertMessage("success", t.successMessage);
         } catch (error) {
             setIsLoading(false);
             console.log(error);
-            showAlertMessage("danger", "Somthing went wrong!");
+            showAlertMessage("danger", t.errorMessage);
         }
     };
     return (
@@ -66,23 +66,22 @@ const Contact = () => {
             {showAlert && <Alert type={alertType} text={alertMessage} />}
             <div className="flex flex-col items-center justify-center max-w-md p-5 mx-auto border border-white/10 rounded-2xl bg-primary">
                 <div className="flex flex-col items-start w-full gap-5 mb-10">
-                    <h2 className="text-heading">Let's Talk</h2>
+                    <h2 className="text-heading">{t.heading}</h2>
                     <p className="font-normal text-neutral-400">
-                        Whether you're loking to build a new website, improve your existing
-                        platform, or bring a unique project to life, I'm here to help
+                        {t.subtitle}
                     </p>
                 </div>
                 <form className="w-full" onSubmit={handleSubmit}>
                     <div className="mb-5">
                         <label htmlFor="name" className="feild-label">
-                            Full Name
+                            {t.nameLabel}
                         </label>
                         <input
                             id="name"
                             name="name"
                             type="text"
                             className="field-input field-input-focus"
-                            placeholder="Zulius lusius"
+                            placeholder={t.namePlaceholder}
                             autoComplete="name"
                             value={formData.name}
                             onChange={handleChange}
@@ -91,14 +90,14 @@ const Contact = () => {
                     </div>
                     <div className="mb-5">
                         <label htmlFor="email" className="feild-label">
-                            Email
+                            {t.emailLabel}
                         </label>
                         <input
                             id="email"
                             name="email"
                             type="email"
                             className="field-input field-input-focus"
-                            placeholder="Zul@email.com"
+                            placeholder={t.emailPlaceholder}
                             autoComplete="email"
                             value={formData.email}
                             onChange={handleChange}
@@ -107,7 +106,7 @@ const Contact = () => {
                     </div>
                     <div className="mb-5">
                         <label htmlFor="message" className="feild-label">
-                            Message
+                            {t.messageLabel}
                         </label>
                         <textarea
                             id="message"
@@ -115,7 +114,7 @@ const Contact = () => {
                             type="text"
                             rows="4"
                             className="field-input field-input-focus"
-                            placeholder="Share your thoughts..."
+                            placeholder={t.messagePlaceholder}
                             autoComplete="message"
                             value={formData.message}
                             onChange={handleChange}
@@ -126,7 +125,7 @@ const Contact = () => {
                         type="submit"
                         className="w-full px-1 py-3 text-lg text-center rounded-md cursor-pointer bg-radial from-lavender to-royal hover-animation"
                     >
-                        {!isLoading ? "Send" : "Sending..."}
+                        {!isLoading ? t.send : t.sending}
                     </button>
                 </form>
             </div>
